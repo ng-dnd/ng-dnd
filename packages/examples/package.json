@@ -22,7 +22,6 @@
     "@angular/core": "^21.2.27",
     "@angular/forms": "^21.2.27",
     "@angular/platform-browser": "^21.2.27",
-    "@angular/platform-browser-dynamic": "^21.2.27",
     "@angular/router": "^21.2.27",
     "@ng-dnd/core": "^4.1.0",
     "@ng-dnd/multi-backend": "^4.1.0",
