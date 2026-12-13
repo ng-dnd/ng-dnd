@@ -20,7 +20,6 @@ export default {
   moduleFileExtensions: ['js', 'json', 'ts'],
   transformIgnorePatterns: [],
   modulePathIgnorePatterns: ['/node_modules/', '/dist/'],
-  projects: ['<rootDir>'],
   collectCoverageFrom: [
     'packages/core/*/src/**/*.ts',
     'packages/multi-backend/*/src/**/*.ts',

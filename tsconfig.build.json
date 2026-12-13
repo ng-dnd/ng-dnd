@@ -4,10 +4,10 @@
     "declaration": true,
     "paths": {
       "@ng-dnd/*/testing": [
-        "packages/*/dist/testing"
+        "./packages/*/dist/testing"
       ],
       "@ng-dnd/*": [
-        "packages/*/dist"
+        "./packages/*/dist"
       ]
     }
   },

@@ -1,7 +1,6 @@
 {
   "$schema": "http://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "baseUrl": ".",
     "module": "ES2022",
     "target": "ES2022",
     "lib": [
@@ -22,7 +21,6 @@
     "importHelpers": true,
     "inlineSourceMap": true,
     "inlineSources": true,
-    "downlevelIteration": true,
     "pretty": true,
     "types": [
       "jest",
@@ -30,7 +28,7 @@
     ],
     "paths": {
       "@ng-dnd/*": [
-        "packages/*/index.ts"
+        "./packages/*/index.ts"
       ]
     },
     "useDefineForClassFields": false,
