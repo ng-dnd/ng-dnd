@@ -56,10 +56,10 @@ $accent: #33e8d5;
   background:
     linear-gradient(
       to bottom,
-      rgba(255, 0, 0, 0) 0%,
-      rgba(255, 250, 250, 1) 50%,
-      rgba(255, 255, 255, .98) 51%,
-      rgba(255, 0, 0, 0) 100%
+      rgb(255, 0, 0, 0) 0%,
+      rgb(255, 250, 250, 1) 50%,
+      rgb(255, 255, 255, .98) 51%,
+      rgb(255, 0, 0, 0) 100%
     );
   opacity: .1;
   animation: vline 3.25s linear infinite;
@@ -67,11 +67,11 @@ $accent: #33e8d5;
 
 .scanline::after {
   box-shadow:
-    0 2px 6px rgba(25, 25, 25, .2),
-    inset 0 1px rgba(50, 50, 50, .1),
-    inset 0 3px rgba(50, 50, 50, .05),
-    inset 0 3px 8px rgba(64, 64, 64, .05),
-    inset 0 -5px 10px rgba(25, 25, 25, .1);
+    0 2px 6px rgb(25, 25, 25, .2),
+    inset 0 1px rgb(50, 50, 50, .1),
+    inset 0 3px rgb(50, 50, 50, .05),
+    inset 0 3px 8px rgb(64, 64, 64, .05),
+    inset 0 -5px 10px rgb(25, 25, 25, .1);
 }
 
 @keyframes vline {
@@ -92,12 +92,12 @@ $accent: #33e8d5;
   left: 0;
   top: 0;
   position: absolute;
-  box-shadow: inset 0 0 1px 1px rgba(64, 64, 64, .1);
+  box-shadow: inset 0 0 1px 1px rgb(64, 64, 64, .1);
   background:
     radial-gradient(
       ellipse at center,
       color.adjust($accent, $lightness: -30%) 0%,
-      rgba(64, 64, 64, 0) 90%
+      rgb(64, 64, 64, 0) 90%
     );
   transform-origin: 50% 50%;
   transform: perspective(20px) rotateX(.5deg) skewX(2deg) scale(1.03);
@@ -109,8 +109,8 @@ $accent: #33e8d5;
   background:
     radial-gradient(
       ellipse at center,
-      rgba(0, 0, 0, .5) 0%,
-      rgba(64, 64, 64, 0) 100%
+      rgb(0, 0, 0, .5) 0%,
+      rgb(64, 64, 64, 0) 100%
     );
   opacity: .1;
 }

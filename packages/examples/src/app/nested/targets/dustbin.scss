@@ -13,10 +13,10 @@ p {
 }
 
 .box {
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(0, 0, 0, 0.2);
   color: white;
   text-align: center;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgb(0, 0, 0, 0.5);
 
   @include css-lock(1, 2, 0, $max-width, padding, rem);
   @include css-lock(0.5, 1, 0, $max-width, padding-top, rem);

@@ -1,7 +1,7 @@
 tbody tr {
   cursor: move;
   color: #b73030;
-  background: rgba(142, 174, 15, .1);
+  background: rgb(142, 174, 15, .1);
 }
 
 td {
@@ -21,7 +21,7 @@ tr.blob--lifted {
 }
 
 td.hash {
-  background: rgba(142, 174, 15, .3);
+  background: rgb(142, 174, 15, .3);
   text-align: right;
 
   code {

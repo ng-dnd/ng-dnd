@@ -39,13 +39,14 @@
     "@angular/cli": "^21.2.33",
     "@angular/compiler-cli": "^21.2.27",
     "@compodoc/compodoc": "^1.1.25",
+    "@eslint/js": "^10.0.1",
     "@types/fs-extra": "^11.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.12",
     "angular-eslint": "^21.0.0",
     "chokidar-cli": "^3.0.0",
     "cross-env": "^7.0.3",
-    "eslint": "^9.15.0",
+    "eslint": "^10.17.0",
     "fs-extra": "^11.0.0",
     "gh-pages": "^4.0.0",
     "jest": "^30.0.0",
@@ -57,11 +58,11 @@
     "ng-packagr": "^21.2.0",
     "prettier": "^3.8.0",
     "rimraf": "^6.0.0",
-    "stylelint": "^16.9.0",
-    "stylelint-config-recommended-scss": "^14.1.0",
-    "stylelint-config-standard": "^36.0.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-recommended-scss": "^18.0.0",
+    "stylelint-config-standard": "^41.0.0",
     "ts-node": "~10.9.0",
     "typescript": "~5.9.3",
-    "typescript-eslint": "^8.14.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
