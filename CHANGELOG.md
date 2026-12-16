@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.2.0](https://github.com/ng-dnd/ng-dnd/compare/v4.1.0...v4.2.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* **examples:** fix stylelint warnings ([4a57a7d](https://github.com/ng-dnd/ng-dnd/commit/4a57a7d1f1c8e00dbf5e49ad4ba56f21bce63b6a))
+
+
+
+
+
 # [4.1.0](https://github.com/ng-dnd/ng-dnd/compare/v4.0.0...v4.1.0) (2025-11-24)
 
 

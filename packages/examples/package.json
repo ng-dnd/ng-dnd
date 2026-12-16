@@ -1,6 +1,6 @@
 {
   "name": "examples",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "license": "MIT",
   "scripts": {
     "ng": "ng",
@@ -24,9 +24,9 @@
     "@angular/platform-browser": "^20.3.19",
     "@angular/platform-browser-dynamic": "^20.3.19",
     "@angular/router": "^20.3.19",
-    "@ng-dnd/core": "^4.1.0",
-    "@ng-dnd/multi-backend": "^4.1.0",
-    "@ng-dnd/sortable": "^4.1.0",
+    "@ng-dnd/core": "^4.2.0",
+    "@ng-dnd/multi-backend": "^4.2.0",
+    "@ng-dnd/sortable": "^4.2.0",
     "@ngrx/effects": "^20.1.0",
     "@ngrx/entity": "^20.1.0",
     "@ngrx/operators": "^20.1.0",
