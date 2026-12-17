@@ -61,6 +61,20 @@
                }
                toggleDarkMode(darkModeState);
           </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
@@ -70,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -81,6 +102,10 @@
                <!-- START CONTENT -->
                <div class="content miscellaneous-typealiases">
                    <div class="content-data">
+
+
+
+
 
 
 
@@ -112,28 +137,28 @@
                 <td class="col-md-4">
                     <ul class="index-list">
                         <li>
-                            <a href="#DragSourceDecorator" title="src/wrappers.ts" ><b>DragSourceDecorator</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</a>
+                            <a href="#DragSourceDecorator" title="src/wrappers.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>DragSourceDecorator</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#DragSourceFactory" title="src/wrappers.ts" ><b>DragSourceFactory</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</a>
+                            <a href="#DragSourceFactory" title="src/wrappers.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>DragSourceFactory</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#DropTargetDecorator" title="src/wrappers.ts" ><b>DropTargetDecorator</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</a>
+                            <a href="#DropTargetDecorator" title="src/wrappers.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>DropTargetDecorator</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#DropTargetFactory" title="src/wrappers.ts" ><b>DropTargetFactory</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</a>
+                            <a href="#DropTargetFactory" title="src/wrappers.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>DropTargetFactory</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#SourceConstructor" title="src/internal/connection-factory.ts" ><b>SourceConstructor</b>&nbsp;&nbsp;&nbsp;(src/.../connection-factory.ts)</a>
+                            <a href="#SourceConstructor" title="src/internal/connection-factory.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>SourceConstructor</b>&nbsp;&nbsp;&nbsp;(src/.../connection-factory.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#TargetConstructor" title="src/internal/connection-factory.ts" ><b>TargetConstructor</b>&nbsp;&nbsp;&nbsp;(src/.../connection-factory.ts)</a>
+                            <a href="#TargetConstructor" title="src/internal/connection-factory.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>TargetConstructor</b>&nbsp;&nbsp;&nbsp;(src/.../connection-factory.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#TypeOrTypeArray" title="src/type-ish.ts" ><b>TypeOrTypeArray</b>&nbsp;&nbsp;&nbsp;(src/.../type-ish.ts)</a>
+                            <a href="#TypeOrTypeArray" title="src/type-ish.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>TypeOrTypeArray</b>&nbsp;&nbsp;&nbsp;(src/.../type-ish.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#Types" title="src/wrappers.ts" ><b>Types</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</a>
+                            <a href="#Types" title="src/wrappers.ts" class="reference-link "><span class="reference-badge reference-badge--typealias" aria-hidden="true">T</span><span class="reference-link-label"><b>Types</b>&nbsp;&nbsp;&nbsp;(src/.../wrappers.ts)</span></a>
                         </li>
                     </ul>
                 </td>
@@ -224,7 +249,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/connection-factory.ts</h3>
+</section>
+    <h3>src/internal/connection-factory.ts</h3>
     <section data-compodoc="block-typealias">
     <table class="table table-sm table-bordered">
         <tbody>
@@ -236,7 +262,7 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-                    <code>    <code></code>
+                    <code>    <code>unknown</code>
 </code>
                 </td>
             </tr>
@@ -252,13 +278,14 @@
             </tr>
             <tr>
                 <td class="col-md-4">
-                    <code>    <code></code>
+                    <code>    <code>unknown</code>
 </code>
                 </td>
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/type-ish.ts</h3>
+</section>
+    <h3>src/type-ish.ts</h3>
     <section data-compodoc="block-typealias">
     <table class="table table-sm table-bordered">
         <tbody>
@@ -283,6 +310,7 @@
         </tbody>
     </table>
 </section>
+
 
 
                    </div><div class="search-results">
@@ -317,6 +345,24 @@
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -332,14 +378,12 @@
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 
        <script src="../js/libs/es6-shim.min.js"></script>
        <script src="../js/libs/EventDispatcher.js"></script>
        <script src="../js/libs/promise.min.js"></script>
-       <script src="../js/libs/zepto.min.js"></script>
 
        <script src="../js/compodoc.js"></script>
 

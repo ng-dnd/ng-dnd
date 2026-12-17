@@ -19,20 +19,29 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                 </li>
 
                 <li class="divider"></li>
-                ${ isNormalMode ? `<div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>` : '' }
+                ${ isNormalMode ? `<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+` : '' }
                 <li class="chapter">
                     <a data-type="chapter-link" href="index.html"><span class="icon ion-ios-home"></span>Getting started</a>
                     <ul class="links">
-                        <li class="link">
-                            <a href="overview.html" data-type="chapter-link">
-                                <span class="icon ion-ios-keypad"></span>Overview
-                            </a>
-                        </li>
-                        <li class="link">
-                            <a href="index.html" data-type="chapter-link">
-                                <span class="icon ion-ios-paper"></span>README
-                            </a>
-                        </li>
+                                <li class="link">
+                                    <a href="overview.html" data-type="chapter-link">
+                                        <span class="icon ion-ios-keypad"></span>Overview
+                                    </a>
+                                </li>
+
+                            <li class="link">
+                                <a href="index.html" data-type="chapter-link">
+                                    <span class="icon ion-ios-paper"></span>
+                                        README
+                                </a>
+                            </li>
                         <li class="link">
                             <a href="changelog.html"  data-type="chapter-link">
                                 <span class="icon ion-ios-paper"></span>CHANGELOG
@@ -48,6 +57,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                         <span class="icon ion-ios-apps"></span>Properties
                                     </a>
                                 </li>
+
                     </ul>
                 </li>
                     <li class="chapter additional">
@@ -104,6 +114,26 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         <ul class="links collapse " ${ isNormalMode ? 'id="modules-links"' : 'id="xs-modules-links"' }>
                             <li class="link">
                                 <a href="modules/DndModule.html" data-type="entity-link" >DndModule</a>
+                                <li class="chapter inner">
+                                    <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
+                                        'data-bs-target="#directives-links-module-DndModule-8c55e20965f25d9ac3132c94859b2dcd547895a36c679e29773b962b22d2830166a6b22e6361c5b9228d23400cb13dc34aaed71dbd339f69c6d5e9db51f52986"' : 'data-bs-target="#xs-directives-links-module-DndModule-8c55e20965f25d9ac3132c94859b2dcd547895a36c679e29773b962b22d2830166a6b22e6361c5b9228d23400cb13dc34aaed71dbd339f69c6d5e9db51f52986"' }>
+                                        <span class="icon ion-md-code-working"></span>
+                                        <span>Directives</span>
+                                        <span class="icon ion-ios-arrow-down"></span>
+                                    </div>
+                                    <ul class="links collapse" ${ isNormalMode ? 'id="directives-links-module-DndModule-8c55e20965f25d9ac3132c94859b2dcd547895a36c679e29773b962b22d2830166a6b22e6361c5b9228d23400cb13dc34aaed71dbd339f69c6d5e9db51f52986"' :
+                                        'id="xs-directives-links-module-DndModule-8c55e20965f25d9ac3132c94859b2dcd547895a36c679e29773b962b22d2830166a6b22e6361c5b9228d23400cb13dc34aaed71dbd339f69c6d5e9db51f52986"' }>
+                                        <li class="link">
+                                            <a href="directives/DragPreviewDirective.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DragPreviewDirective</a>
+                                        </li>
+                                        <li class="link">
+                                            <a href="directives/DragSourceDirective.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DragSourceDirective</a>
+                                        </li>
+                                        <li class="link">
+                                            <a href="directives/DropTargetDirective.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DropTargetDirective</a>
+                                        </li>
+                                    </ul>
+                                </li>
                             </li>
                 </ul>
                 </li>
@@ -135,7 +165,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="classes-links"' : 'id="xs-classes-links"' }>
                             <li class="link">
-                                <a href="classes/Connection.html" data-type="entity-link" >Connection</a>
+                                <a href="classes/Connection.html" data-type="entity-link" >Connection&lt;TMonitor extends DragSourceMonitor | DropTargetMonitor, TConnector&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/DragLayerConnectionClass.html" data-type="entity-link" >DragLayerConnectionClass</a>
@@ -147,7 +177,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="classes/DropTargetMonitorClass.html" data-type="entity-link" >DropTargetMonitorClass</a>
                             </li>
                             <li class="link">
-                                <a href="classes/Reconnector.html" data-type="entity-link" >Reconnector</a>
+                                <a href="classes/Reconnector.html" data-type="entity-link" >Reconnector&lt;O &#x3D; any&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/Source.html" data-type="entity-link" >Source</a>
@@ -191,46 +221,46 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/BackendInput.html" data-type="entity-link" >BackendInput</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/ConnectionBase.html" data-type="entity-link" >ConnectionBase</a>
+                                <a href="interfaces/ConnectionBase.html" data-type="entity-link" >ConnectionBase&lt;TMonitor&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/Connector.html" data-type="entity-link" >Connector</a>
+                                <a href="interfaces/Connector.html" data-type="entity-link" >Connector&lt;TConnector&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DragLayer.html" data-type="entity-link" >DragLayer</a>
+                                <a href="interfaces/DragLayer.html" data-type="entity-link" >DragLayer&lt;Item &#x3D; any&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DragLayerMonitor.html" data-type="entity-link" >DragLayerMonitor</a>
+                                <a href="interfaces/DragLayerMonitor.html" data-type="entity-link" >DragLayerMonitor&lt;Item &#x3D; any&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/DragPreviewOptions.html" data-type="entity-link" >DragPreviewOptions</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DragSource.html" data-type="entity-link" >DragSource</a>
+                                <a href="interfaces/DragSource.html" data-type="entity-link" >DragSource&lt;Item, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DragSourceMonitor.html" data-type="entity-link" >DragSourceMonitor</a>
+                                <a href="interfaces/DragSourceMonitor.html" data-type="entity-link" >DragSourceMonitor&lt;Item &#x3D; unknown, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/DragSourceOptions.html" data-type="entity-link" >DragSourceOptions</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DragSourceSpec.html" data-type="entity-link" >DragSourceSpec</a>
+                                <a href="interfaces/DragSourceSpec.html" data-type="entity-link" >DragSourceSpec&lt;Item, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DropTarget.html" data-type="entity-link" >DropTarget</a>
+                                <a href="interfaces/DropTarget.html" data-type="entity-link" >DropTarget&lt;Item &#x3D; unknown, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DropTargetMonitor.html" data-type="entity-link" >DropTargetMonitor</a>
+                                <a href="interfaces/DropTargetMonitor.html" data-type="entity-link" >DropTargetMonitor&lt;Item &#x3D; unknown, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DropTargetSpec.html" data-type="entity-link" >DropTargetSpec</a>
+                                <a href="interfaces/DropTargetSpec.html" data-type="entity-link" >DropTargetSpec&lt;Item &#x3D; unknown, DropResult &#x3D; unknown&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/FactoryArgs.html" data-type="entity-link" >FactoryArgs</a>
+                                <a href="interfaces/FactoryArgs.html" data-type="entity-link" >FactoryArgs&lt;TMonitor, TConnector&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/MonitorBase.html" data-type="entity-link" >MonitorBase</a>
+                                <a href="interfaces/MonitorBase.html" data-type="entity-link" >MonitorBase&lt;Item&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="interfaces/Offset.html" data-type="entity-link" >Offset</a>

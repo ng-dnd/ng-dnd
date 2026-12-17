@@ -61,6 +61,20 @@
                }
                toggleDarkMode(darkModeState);
           </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
@@ -70,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -94,12 +115,21 @@
 
 
 
+
+
+
+
 <ol class="breadcrumb">
   <li class="breadcrumb-item">Interfaces</li>
   <li class="breadcrumb-item"
   >
-  DragSource</li>
+  DragSource&lt;Item, DropResult &#x3D; unknown&gt;</li>
 </ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/connection-types.ts</code>
+</div>
 
 <ul class="nav nav-tabs" role="tablist">
         <li class="nav-item">
@@ -108,17 +138,16 @@
                 class="nav-link active"
                 role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
         </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
 </ul>
 
 <div class="tab-content">
     <div class="tab-pane fade active in" id="info">
-        <p class="comment">
-            <h3>File</h3>
-        </p>
-        <p class="comment">
-            <code>src/connection-types.ts</code>
-        </p>
-
 
             <p class="comment">
                 <h3>Description</h3>
@@ -135,53 +164,87 @@ You do not have to connect it to a DOM element if that&#39;s all you want.</p>
                 <h3>Extends</h3>
             </p>
             <p class="comment">
-                            <code><a href="../interfaces/ConnectionBase.html" target="_self" >ConnectionBase</a></code>
+                        <code>ConnectionBase&lt;DragSourceMonitor&lt;Item, DropResult&gt;&gt;</code>
             </p>
 
-        <section data-compodoc="block-index">
-            <h3 id="index">Index</h3>
-            <table class="table table-sm table-bordered index-table">
-                <tbody>
-                    <tr>
-                        <td class="col-md-4">
-                            <h6><b>Methods</b></h6>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-md-4">
-                            <ul class="index-list">
-                                <li>
-                                    <a href="#connectDragPreview" 
->
-                                        connectDragPreview
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#connectDragSource" 
->
-                                        connectDragSource
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#getHandlerId" 
->
-                                        getHandlerId
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#setType" 
->
-                                        setType
-                                    </a>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
 
-            <section data-compodoc="block-methods">
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="../classes/Source.html" target="_self" >Source</a></code>
+                                </li>
+                        </ul>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                        <code>ConnectionBase&lt;DragSourceMonitor&lt;Item, DropResult&gt;&gt;</code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Methods</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#connectDragPreview" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">connectDragPreview</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#connectDragSource" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">connectDragSource</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#getHandlerId" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">getHandlerId</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#setType" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">setType</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#add" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">add</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#listen" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">listen</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#unsubscribe" class="reference-link ">
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span><span class="reference-link-label">unsubscribe</span>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
     
     <h3 id="methods">
         Methods
@@ -468,9 +531,212 @@ source = this.dnd.dragSource(null, {
             </tr>
         </tbody>
     </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="add"></a>
+                    <span class="name">
+                        <span ><b>add</b></span>
+                        <a href="#add"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>add(teardown: TeardownLogic)</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Same as RxJS Subscription.add().
+Useful, for example, for writing wrappers for the <a href="../injectables/DndService.html">DndService</a> methods,
+which might internally listen()/subscribe to <a href="../interfaces/DropTargetSpec.html#hover">DropTargetSpec</a> and provide
+a convenient callback after you hover without dropping or exiting for a specified
+duration. That would require the following pattern:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">function wrapper(dndService, types, spec, callback) {
+  let subj = new Subject();
+  let dt = dndService.dropTarget(types, {
+      ...spec,
+      hover: monitor =&gt; {
+      subj.next();
+      spec.hover?.(monitor);
+    }
+  });
+  // runs the callback until the returned connection
+  // is destroyed via unsubscribe()
+  dt.add(subj.pipe( ... ).subscribe(callback))
+  return dt;
+}</code></pre></div></div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>teardown</td>
+                                            <td>
+                                                        <code>TeardownLogic</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listen"></a>
+                    <span class="name">
+                        <span ><b>listen</b></span>
+                        <a href="#listen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>listen&lt;O&gt;(mapTo: (monitor: TMonitor) => void)</code>
+                </td>
+            </tr>
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>O</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>A connection maintains a subscription to <code>dnd-core</code>&#39;s drag state
+changes. This function is how you are notified of those changes.</p>
+<p>This function is essentially RxJS <code>Observable.map</code> with one small
+optimization: it runs the output of
+the function you provide through <code>distinctUntilChanged</code>, and checks
+reference equality (<code>===</code>) for scalars and <code>shallowEqual</code> for Objects.</p>
+<p>Because of #2, you can happily emulate <code>react-dnd</code>-style code like:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">collected$ = this.target.listen(monitor =&gt; ({
+  isDragging: monitor.isDragging(),
+  isOver: monitor.isOver(),
+  canDrop: monitor.canDrop()
+}));</code></pre></div><p>... in which case you probably want to use the <code>*ngIf</code> as pattern for
+ grouping subscriptions into one bound template variable:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ng-container *ngIf=&quot;collected$ | async as c&quot;&gt;
+  &lt;p&gt;{{c.isDragging ? &#39;dragging&#39;: null}}&lt;p&gt;
+  ...
+&lt;/ng-container&gt;</code></pre></div><p>You can also subscribe one-by-one, with <code>isDragging$ = listen(m =&gt; m.isDragging())</code>.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>mapTo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Observable&lt;O&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unsubscribe"></a>
+                    <span class="name">
+                        <span ><b>unsubscribe</b></span>
+                        <a href="#unsubscribe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>unsubscribe()</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>This method <strong>MUST</strong> be called, however you choose to, when <code>ngOnDestroy()</code> fires.
+If you don&#39;t, you will leave subscriptions hanging around that will fire
+callbacks on components that no longer exist.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </section>
 
-    </div>
+
+</div>
 
 
 </div>
@@ -514,6 +780,24 @@ source = this.dnd.dragSource(null, {
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -529,14 +813,12 @@ source = this.dnd.dragSource(null, {
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 
        <script src="../js/libs/es6-shim.min.js"></script>
        <script src="../js/libs/EventDispatcher.js"></script>
        <script src="../js/libs/promise.min.js"></script>
-       <script src="../js/libs/zepto.min.js"></script>
 
        <script src="../js/compodoc.js"></script>
 

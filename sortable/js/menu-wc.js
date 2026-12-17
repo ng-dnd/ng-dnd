@@ -19,20 +19,29 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                 </li>
 
                 <li class="divider"></li>
-                ${ isNormalMode ? `<div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>` : '' }
+                ${ isNormalMode ? `<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+` : '' }
                 <li class="chapter">
                     <a data-type="chapter-link" href="index.html"><span class="icon ion-ios-home"></span>Getting started</a>
                     <ul class="links">
-                        <li class="link">
-                            <a href="overview.html" data-type="chapter-link">
-                                <span class="icon ion-ios-keypad"></span>Overview
-                            </a>
-                        </li>
-                        <li class="link">
-                            <a href="index.html" data-type="chapter-link">
-                                <span class="icon ion-ios-paper"></span>README
-                            </a>
-                        </li>
+                                <li class="link">
+                                    <a href="overview.html" data-type="chapter-link">
+                                        <span class="icon ion-ios-keypad"></span>Overview
+                                    </a>
+                                </li>
+
+                            <li class="link">
+                                <a href="index.html" data-type="chapter-link">
+                                    <span class="icon ion-ios-paper"></span>
+                                        README
+                                </a>
+                            </li>
                         <li class="link">
                             <a href="changelog.html"  data-type="chapter-link">
                                 <span class="icon ion-ios-paper"></span>CHANGELOG
@@ -48,6 +57,7 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                         <span class="icon ion-ios-apps"></span>Properties
                                     </a>
                                 </li>
+
                     </ul>
                 </li>
                     <li class="chapter additional">
@@ -75,6 +85,43 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         <ul class="links collapse " ${ isNormalMode ? 'id="modules-links"' : 'id="xs-modules-links"' }>
                             <li class="link">
                                 <a href="modules/DndSortableModule.html" data-type="entity-link" >DndSortableModule</a>
+                                    <li class="chapter inner">
+                                        <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
+                                            'data-bs-target="#components-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' : 'data-bs-target="#xs-components-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' }>
+                                            <span class="icon ion-md-cog"></span>
+                                            <span>Components</span>
+                                            <span class="icon ion-ios-arrow-down"></span>
+                                        </div>
+                                        <ul class="links collapse" ${ isNormalMode ? 'id="components-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' :
+                                            'id="xs-components-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' }>
+                                            <li class="link">
+                                                <a href="components/DndSortableList.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DndSortableList</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                <li class="chapter inner">
+                                    <div class="simple menu-toggler" data-bs-toggle="collapse" ${ isNormalMode ?
+                                        'data-bs-target="#directives-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' : 'data-bs-target="#xs-directives-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' }>
+                                        <span class="icon ion-md-code-working"></span>
+                                        <span>Directives</span>
+                                        <span class="icon ion-ios-arrow-down"></span>
+                                    </div>
+                                    <ul class="links collapse" ${ isNormalMode ? 'id="directives-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' :
+                                        'id="xs-directives-links-module-DndSortableModule-af2986372b02eb6044f7264b3bebc2c87cd2b9c2dfc84f78d410e23dfbce141a2dda78e442699c85bfa3d777406c1e8dc34710434281bed8cdaa7768012b08c4"' }>
+                                        <li class="link">
+                                            <a href="directives/DndSortable.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DndSortable</a>
+                                        </li>
+                                        <li class="link">
+                                            <a href="directives/DndSortableExternal.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DndSortableExternal</a>
+                                        </li>
+                                        <li class="link">
+                                            <a href="directives/DndSortableRenderer.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DndSortableRenderer</a>
+                                        </li>
+                                        <li class="link">
+                                            <a href="directives/DndSortableTemplate.html" data-type="entity-link" data-context="sub-entity" data-context-id="modules" >DndSortableTemplate</a>
+                                        </li>
+                                    </ul>
+                                </li>
                             </li>
                 </ul>
                 </li>
@@ -122,19 +169,19 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                         </div>
                         <ul class="links collapse " ${ isNormalMode ? 'id="classes-links"' : 'id="xs-classes-links"' }>
                             <li class="link">
-                                <a href="classes/BeginDragAction.html" data-type="entity-link" >BeginDragAction</a>
+                                <a href="classes/BeginDragAction.html" data-type="entity-link" >BeginDragAction&lt;AT, T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/DropAction.html" data-type="entity-link" >DropAction</a>
+                                <a href="classes/DropAction.html" data-type="entity-link" >DropAction&lt;AT, T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/EndDragAction.html" data-type="entity-link" >EndDragAction</a>
+                                <a href="classes/EndDragAction.html" data-type="entity-link" >EndDragAction&lt;AT, T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/HoverAction.html" data-type="entity-link" >HoverAction</a>
+                                <a href="classes/HoverAction.html" data-type="entity-link" >HoverAction&lt;AT, T&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="classes/NgRxSortable.html" data-type="entity-link" >NgRxSortable</a>
+                                <a href="classes/NgRxSortable.html" data-type="entity-link" >NgRxSortable&lt;D&gt;</a>
                             </li>
                             <li class="link">
                                 <a href="classes/Size.html" data-type="entity-link" >Size</a>
@@ -153,22 +200,22 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="interfaces/Dispatcher.html" data-type="entity-link" >Dispatcher</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/DraggedItem.html" data-type="entity-link" >DraggedItem</a>
+                                <a href="interfaces/DraggedItem.html" data-type="entity-link" >DraggedItem&lt;Data&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/NgRxSortableConfiguration.html" data-type="entity-link" >NgRxSortableConfiguration</a>
+                                <a href="interfaces/NgRxSortableConfiguration.html" data-type="entity-link" >NgRxSortableConfiguration&lt;D&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/RenderContext.html" data-type="entity-link" >RenderContext</a>
+                                <a href="interfaces/RenderContext.html" data-type="entity-link" >RenderContext&lt;Data&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/SortableSpec.html" data-type="entity-link" >SortableSpec</a>
+                                <a href="interfaces/SortableSpec.html" data-type="entity-link" >SortableSpec&lt;Data, Type &#x3D; string | symbol&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/SpillConfiguration.html" data-type="entity-link" >SpillConfiguration</a>
+                                <a href="interfaces/SpillConfiguration.html" data-type="entity-link" >SpillConfiguration&lt;Data&gt;</a>
                             </li>
                             <li class="link">
-                                <a href="interfaces/TemplateContext.html" data-type="entity-link" >TemplateContext</a>
+                                <a href="interfaces/TemplateContext.html" data-type="entity-link" >TemplateContext&lt;Data&gt;</a>
                             </li>
                         </ul>
                     </li>

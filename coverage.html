@@ -61,6 +61,20 @@
                }
                toggleDarkMode(darkModeState);
           </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
@@ -70,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -100,12 +121,30 @@
 
 
 
+
+
+
+
 <ol class="breadcrumb">
     <li class="breadcrumb-item">Documentation coverage</li>
 </ol>
 
 <div>
     <img src="./images/coverage-badge-documentation.svg">
+</div>
+
+<div class="coverage-summary" data-coverage-summary></div>
+
+<div class="coverage-filter">
+    <input type="text"
+        class="coverage-filter-input"
+        placeholder="Filter entities..."
+        aria-label="Filter coverage results"
+        data-coverage-filter>
+    <button type="button"
+        class="coverage-filter-clear"
+        aria-label="Clear filter"
+        data-coverage-filter-clear>&times;</button>
 </div>
 
 <table class="table table-bordered coverage" id="coverage-table">
@@ -121,7 +160,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/ConnectionBase.html">src/connection-types.ts</a>
+                        <a href="./interfaces/ConnectionBase.html">src/connection-types.ts</a>
             </td>
             <td>interface</td>
             <td>ConnectionBase</td>
@@ -133,34 +172,10 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragLayer.html">src/connection-types.ts</a>
+                        <a href="./interfaces/DragLayer.html">src/connection-types.ts</a>
             </td>
             <td>interface</td>
             <td>DragLayer</td>
-            <td align="right" data-sort="100">
-                <span class="coverage-percent">100 %</span>
-                <span class="coverage-count">(2/2)</span>
-            </td>
-        </tr>
-        <tr class="very-good">
-            <td>
-                <!-- miscellaneous -->
-                <a href="./interfaces/DragSource.html">src/connection-types.ts</a>
-            </td>
-            <td>interface</td>
-            <td>DragSource</td>
-            <td align="right" data-sort="100">
-                <span class="coverage-percent">100 %</span>
-                <span class="coverage-count">(5/5)</span>
-            </td>
-        </tr>
-        <tr class="very-good">
-            <td>
-                <!-- miscellaneous -->
-                <a href="./interfaces/DropTarget.html">src/connection-types.ts</a>
-            </td>
-            <td>interface</td>
-            <td>DropTarget</td>
             <td align="right" data-sort="100">
                 <span class="coverage-percent">100 %</span>
                 <span class="coverage-count">(4/4)</span>
@@ -169,7 +184,31 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./injectables/DndService.html">src/connector.ts</a>
+                        <a href="./interfaces/DragSource.html">src/connection-types.ts</a>
+            </td>
+            <td>interface</td>
+            <td>DragSource</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(8/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./interfaces/DropTarget.html">src/connection-types.ts</a>
+            </td>
+            <td>interface</td>
+            <td>DropTarget</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(7/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./injectables/DndService.html">src/connector.ts</a>
             </td>
             <td>injectable</td>
             <td>DndService</td>
@@ -181,7 +220,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/AddSubscription.html">src/connector.ts</a>
+                        <a href="./interfaces/AddSubscription.html">src/connector.ts</a>
             </td>
             <td>interface</td>
             <td>AddSubscription</td>
@@ -193,7 +232,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragPreviewOptions.html">src/connectors.ts</a>
+                        <a href="./interfaces/DragPreviewOptions.html">src/connectors.ts</a>
             </td>
             <td>interface</td>
             <td>DragPreviewOptions</td>
@@ -205,7 +244,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragSourceOptions.html">src/connectors.ts</a>
+                        <a href="./interfaces/DragSourceOptions.html">src/connectors.ts</a>
             </td>
             <td>interface</td>
             <td>DragSourceOptions</td>
@@ -217,7 +256,7 @@
         <tr class="good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./directives/DragPreviewDirective.html">src/dnd-directives.ts</a>
+                        <a href="./directives/DragPreviewDirective.html">src/dnd-directives.ts</a>
             </td>
             <td>directive</td>
             <td>DragPreviewDirective</td>
@@ -229,7 +268,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./directives/DragSourceDirective.html">src/dnd-directives.ts</a>
+                        <a href="./directives/DragSourceDirective.html">src/dnd-directives.ts</a>
             </td>
             <td>directive</td>
             <td>DragSourceDirective</td>
@@ -241,7 +280,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./directives/DropTargetDirective.html">src/dnd-directives.ts</a>
+                        <a href="./directives/DropTargetDirective.html">src/dnd-directives.ts</a>
             </td>
             <td>directive</td>
             <td>DropTargetDirective</td>
@@ -253,7 +292,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/BackendInput.html">src/dnd-module.ts</a>
+                        <a href="./interfaces/BackendInput.html">src/dnd-module.ts</a>
             </td>
             <td>interface</td>
             <td>BackendInput</td>
@@ -265,7 +304,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#provideDnd">src/dnd-module.ts</a>
+                        <a href="./miscellaneous/functions.html#provideDnd">src/dnd-module.ts</a>
             </td>
             <td>function</td>
             <td>provideDnd</td>
@@ -277,7 +316,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragSourceSpec.html">src/drag-source-specification.ts</a>
+                        <a href="./interfaces/DragSourceSpec.html">src/drag-source-specification.ts</a>
             </td>
             <td>interface</td>
             <td>DragSourceSpec</td>
@@ -289,7 +328,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DropTargetSpec.html">src/drop-target-specification.ts</a>
+                        <a href="./interfaces/DropTargetSpec.html">src/drop-target-specification.ts</a>
             </td>
             <td>interface</td>
             <td>DropTargetSpec</td>
@@ -301,7 +340,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/Reconnector.html">src/internal/Reconnector.ts</a>
+                        <a href="./classes/Reconnector.html">src/internal/Reconnector.ts</a>
             </td>
             <td>class</td>
             <td>Reconnector</td>
@@ -313,7 +352,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/Connection.html">src/internal/connection-factory.ts</a>
+                        <a href="./classes/Connection.html">src/internal/connection-factory.ts</a>
             </td>
             <td>class</td>
             <td>Connection</td>
@@ -325,7 +364,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/FactoryArgs.html">src/internal/connection-factory.ts</a>
+                        <a href="./interfaces/FactoryArgs.html">src/internal/connection-factory.ts</a>
             </td>
             <td>interface</td>
             <td>FactoryArgs</td>
@@ -337,7 +376,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#SourceConnection">src/internal/connection-factory.ts</a>
+                        <a href="./miscellaneous/variables.html#SourceConnection">src/internal/connection-factory.ts</a>
             </td>
             <td>variable</td>
             <td>SourceConnection</td>
@@ -349,7 +388,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#TargetConnection">src/internal/connection-factory.ts</a>
+                        <a href="./miscellaneous/variables.html#TargetConnection">src/internal/connection-factory.ts</a>
             </td>
             <td>variable</td>
             <td>TargetConnection</td>
@@ -361,7 +400,31 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/SourceConnector.html">src/internal/createSourceConnector.ts</a>
+                        <a href="./miscellaneous/typealiases.html#SourceConstructor">src/internal/connection-factory.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>SourceConstructor</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#TargetConstructor">src/internal/connection-factory.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>TargetConstructor</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./classes/SourceConnector.html">src/internal/createSourceConnector.ts</a>
             </td>
             <td>class</td>
             <td>SourceConnector</td>
@@ -373,7 +436,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/Connector.html">src/internal/createSourceConnector.ts</a>
+                        <a href="./interfaces/Connector.html">src/internal/createSourceConnector.ts</a>
             </td>
             <td>interface</td>
             <td>Connector</td>
@@ -385,7 +448,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createSourceConnector">src/internal/createSourceConnector.ts</a>
+                        <a href="./miscellaneous/functions.html#createSourceConnector">src/internal/createSourceConnector.ts</a>
             </td>
             <td>function</td>
             <td>createSourceConnector</td>
@@ -397,7 +460,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/Source.html">src/internal/createSourceFactory.ts</a>
+                        <a href="./classes/Source.html">src/internal/createSourceFactory.ts</a>
             </td>
             <td>class</td>
             <td>Source</td>
@@ -409,7 +472,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createSourceFactory">src/internal/createSourceFactory.ts</a>
+                        <a href="./miscellaneous/functions.html#createSourceFactory">src/internal/createSourceFactory.ts</a>
             </td>
             <td>function</td>
             <td>createSourceFactory</td>
@@ -421,7 +484,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/DragSourceMonitorClass.html">src/internal/createSourceMonitor.ts</a>
+                        <a href="./classes/DragSourceMonitorClass.html">src/internal/createSourceMonitor.ts</a>
             </td>
             <td>class</td>
             <td>DragSourceMonitorClass</td>
@@ -433,7 +496,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createSourceMonitor">src/internal/createSourceMonitor.ts</a>
+                        <a href="./miscellaneous/functions.html#createSourceMonitor">src/internal/createSourceMonitor.ts</a>
             </td>
             <td>function</td>
             <td>createSourceMonitor</td>
@@ -445,7 +508,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#isCallingCanDrag">src/internal/createSourceMonitor.ts</a>
+                        <a href="./miscellaneous/variables.html#isCallingCanDrag">src/internal/createSourceMonitor.ts</a>
             </td>
             <td>variable</td>
             <td>isCallingCanDrag</td>
@@ -457,7 +520,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#isCallingIsDragging">src/internal/createSourceMonitor.ts</a>
+                        <a href="./miscellaneous/variables.html#isCallingIsDragging">src/internal/createSourceMonitor.ts</a>
             </td>
             <td>variable</td>
             <td>isCallingIsDragging</td>
@@ -469,7 +532,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/TargetConnector.html">src/internal/createTargetConnector.ts</a>
+                        <a href="./classes/TargetConnector.html">src/internal/createTargetConnector.ts</a>
             </td>
             <td>class</td>
             <td>TargetConnector</td>
@@ -481,7 +544,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createTargetConnector">src/internal/createTargetConnector.ts</a>
+                        <a href="./miscellaneous/functions.html#createTargetConnector">src/internal/createTargetConnector.ts</a>
             </td>
             <td>function</td>
             <td>createTargetConnector</td>
@@ -493,7 +556,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/Target.html">src/internal/createTargetFactory.ts</a>
+                        <a href="./classes/Target.html">src/internal/createTargetFactory.ts</a>
             </td>
             <td>class</td>
             <td>Target</td>
@@ -505,7 +568,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createTargetFactory">src/internal/createTargetFactory.ts</a>
+                        <a href="./miscellaneous/functions.html#createTargetFactory">src/internal/createTargetFactory.ts</a>
             </td>
             <td>function</td>
             <td>createTargetFactory</td>
@@ -517,7 +580,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/DropTargetMonitorClass.html">src/internal/createTargetMonitor.ts</a>
+                        <a href="./classes/DropTargetMonitorClass.html">src/internal/createTargetMonitor.ts</a>
             </td>
             <td>class</td>
             <td>DropTargetMonitorClass</td>
@@ -529,7 +592,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#createTargetMonitor">src/internal/createTargetMonitor.ts</a>
+                        <a href="./miscellaneous/functions.html#createTargetMonitor">src/internal/createTargetMonitor.ts</a>
             </td>
             <td>function</td>
             <td>createTargetMonitor</td>
@@ -541,7 +604,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#isCallingCanDrop">src/internal/createTargetMonitor.ts</a>
+                        <a href="./miscellaneous/variables.html#isCallingCanDrop">src/internal/createTargetMonitor.ts</a>
             </td>
             <td>variable</td>
             <td>isCallingCanDrop</td>
@@ -553,7 +616,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./classes/DragLayerConnectionClass.html">src/internal/drag-layer-connection.ts</a>
+                        <a href="./classes/DragLayerConnectionClass.html">src/internal/drag-layer-connection.ts</a>
             </td>
             <td>class</td>
             <td>DragLayerConnectionClass</td>
@@ -565,7 +628,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#invariant">src/internal/invariant.ts</a>
+                        <a href="./miscellaneous/functions.html#invariant">src/internal/invariant.ts</a>
             </td>
             <td>function</td>
             <td>invariant</td>
@@ -577,7 +640,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#registerSource">src/internal/register-source.ts</a>
+                        <a href="./miscellaneous/functions.html#registerSource">src/internal/register-source.ts</a>
             </td>
             <td>function</td>
             <td>registerSource</td>
@@ -589,7 +652,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#registerTarget">src/internal/register-target.ts</a>
+                        <a href="./miscellaneous/functions.html#registerTarget">src/internal/register-target.ts</a>
             </td>
             <td>function</td>
             <td>registerTarget</td>
@@ -601,19 +664,19 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragLayerMonitor.html">src/layer-monitor.ts</a>
+                        <a href="./interfaces/DragLayerMonitor.html">src/layer-monitor.ts</a>
             </td>
             <td>interface</td>
             <td>DragLayerMonitor</td>
             <td align="right" data-sort="100">
                 <span class="coverage-percent">100 %</span>
-                <span class="coverage-count">(2/2)</span>
+                <span class="coverage-count">(9/9)</span>
             </td>
         </tr>
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/MonitorBase.html">src/monitor-base.ts</a>
+                        <a href="./interfaces/MonitorBase.html">src/monitor-base.ts</a>
             </td>
             <td>interface</td>
             <td>MonitorBase</td>
@@ -625,31 +688,31 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DragSourceMonitor.html">src/source-monitor.ts</a>
+                        <a href="./interfaces/DragSourceMonitor.html">src/source-monitor.ts</a>
             </td>
             <td>interface</td>
             <td>DragSourceMonitor</td>
             <td align="right" data-sort="100">
                 <span class="coverage-percent">100 %</span>
-                <span class="coverage-count">(5/5)</span>
+                <span class="coverage-count">(12/12)</span>
             </td>
         </tr>
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/DropTargetMonitor.html">src/target-monitor.ts</a>
+                        <a href="./interfaces/DropTargetMonitor.html">src/target-monitor.ts</a>
             </td>
             <td>interface</td>
             <td>DropTargetMonitor</td>
             <td align="right" data-sort="100">
                 <span class="coverage-percent">100 %</span>
-                <span class="coverage-count">(5/5)</span>
+                <span class="coverage-count">(12/12)</span>
             </td>
         </tr>
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_BACKEND</td>
@@ -661,7 +724,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_DEBUG_MODE">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_DEBUG_MODE">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_BACKEND_DEBUG_MODE</td>
@@ -673,7 +736,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_FACTORY">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_FACTORY">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_BACKEND_FACTORY</td>
@@ -685,7 +748,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_OPTIONS">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_BACKEND_OPTIONS">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_BACKEND_OPTIONS</td>
@@ -697,7 +760,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_GLOBAL_CONTEXT">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_GLOBAL_CONTEXT">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_GLOBAL_CONTEXT</td>
@@ -709,7 +772,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#DRAG_DROP_MANAGER">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#DRAG_DROP_MANAGER">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>DRAG_DROP_MANAGER</td>
@@ -721,7 +784,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/variables.html#TYPE_DYNAMIC">src/tokens.ts</a>
+                        <a href="./miscellaneous/variables.html#TYPE_DYNAMIC">src/tokens.ts</a>
             </td>
             <td>variable</td>
             <td>TYPE_DYNAMIC</td>
@@ -733,7 +796,7 @@
         <tr class="very-good">
             <td>
                 <!-- miscellaneous -->
-                <a href="./interfaces/Offset.html">src/type-ish.ts</a>
+                        <a href="./interfaces/Offset.html">src/type-ish.ts</a>
             </td>
             <td>interface</td>
             <td>Offset</td>
@@ -742,10 +805,22 @@
                 <span class="coverage-count">(3/3)</span>
             </td>
         </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#TypeOrTypeArray">src/type-ish.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>TypeOrTypeArray</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#areCollectsEqual">src/utils/areCollectsEqual.ts</a>
+                        <a href="./miscellaneous/functions.html#areCollectsEqual">src/utils/areCollectsEqual.ts</a>
             </td>
             <td>function</td>
             <td>areCollectsEqual</td>
@@ -757,7 +832,7 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#areOptionsEqual">src/utils/areOptionsEqual.ts</a>
+                        <a href="./miscellaneous/functions.html#areOptionsEqual">src/utils/areOptionsEqual.ts</a>
             </td>
             <td>function</td>
             <td>areOptionsEqual</td>
@@ -769,10 +844,70 @@
         <tr class="low">
             <td>
                 <!-- miscellaneous -->
-                <a href="./miscellaneous/functions.html#shallowEqual">src/utils/shallowEqual.ts</a>
+                        <a href="./miscellaneous/functions.html#shallowEqual">src/utils/shallowEqual.ts</a>
             </td>
             <td>function</td>
             <td>shallowEqual</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#DragSourceDecorator">src/wrappers.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>DragSourceDecorator</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#DragSourceFactory">src/wrappers.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>DragSourceFactory</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#DropTargetDecorator">src/wrappers.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>DropTargetDecorator</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#DropTargetFactory">src/wrappers.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>DropTargetFactory</td>
+            <td align="right" data-sort="0">
+                <span class="coverage-percent">0 %</span>
+                <span class="coverage-count">(0/1)</span>
+            </td>
+        </tr>
+        <tr class="low">
+            <td>
+                <!-- miscellaneous -->
+                        <a href="./miscellaneous/typealiases.html#Types">src/wrappers.ts</a>
+            </td>
+            <td>type alias</td>
+            <td>Types</td>
             <td align="right" data-sort="0">
                 <span class="coverage-percent">0 %</span>
                 <span class="coverage-count">(0/1)</span>
@@ -785,7 +920,188 @@
 <script src="js/libs/tablesort.number.min.js"></script>
 <script>
     new Tablesort(document.getElementById('coverage-table'));
+
+    (function () {
+        var table = document.getElementById('coverage-table');
+        if (!table) {
+            return;
+        }
+
+        var tableBody = table.querySelector('tbody');
+        if (!tableBody) {
+            return;
+        }
+
+        var rows = Array.prototype.slice.call(tableBody.querySelectorAll('tr'));
+        var summaryContainer = document.querySelector('[data-coverage-summary]');
+        var filterInput = document.querySelector('[data-coverage-filter]');
+        var filterClearButton = document.querySelector('[data-coverage-filter-clear]');
+
+        function toPercent(value, total) {
+            if (!total) {
+                return 0;
+            }
+            return Math.round((value / total) * 100);
+        }
+
+        function getRowCoverageBucket(row) {
+            var className = (row.className || '').toLowerCase();
+            if (className.indexOf('low') !== -1) {
+                return 'undocumented';
+            }
+            if (className.indexOf('medium') !== -1) {
+                return 'partial';
+            }
+            if (className.indexOf('very-good') !== -1 || className.indexOf('good') !== -1) {
+                return 'documented';
+            }
+            return 'partial';
+        }
+
+        function getCoverageStats() {
+            var documented = 0;
+            var partial = 0;
+            var undocumented = 0;
+
+            rows.forEach(function (row) {
+                var bucket = getRowCoverageBucket(row);
+                if (bucket === 'documented') {
+                    documented += 1;
+                } else if (bucket === 'partial') {
+                    partial += 1;
+                } else {
+                    undocumented += 1;
+                }
+            });
+
+            var total = rows.length;
+            var totalCoveragePercent = rows.reduce(function (sum, row) {
+                var scoreCell = row.querySelector('td[data-sort]');
+                var rowScore = scoreCell ? parseFloat(scoreCell.getAttribute('data-sort') || '0') : 0;
+                return sum + (isNaN(rowScore) ? 0 : rowScore);
+            }, 0);
+            var score = total ? Math.floor(totalCoveragePercent / total) : 0;
+
+            return {
+                total: total,
+                documented: documented,
+                partial: partial,
+                undocumented: undocumented,
+                score: score
+            };
+        }
+
+        function buildDonutSegment(title, color, count, total, offset, circumference) {
+            var percent = toPercent(count, total);
+            if (!count) {
+                return '';
+            }
+
+            var arcLength = (count / total) * circumference;
+            var remaining = circumference - arcLength;
+
+            return '<circle cx="60" cy="60" r="50" fill="none" stroke="' + color + '" stroke-width="10" ' +
+                'style="stroke-dasharray: ' + arcLength + ', ' + remaining + '; stroke-dashoffset: ' + (-offset) + ';" ' +
+                'transform="rotate(-90 60 60)" class="coverage-donut-segment">' +
+                '<title>' + title + ': ' + count + ' (' + percent + '%)</title>' +
+                '</circle>';
+        }
+
+        function renderSummary(stats) {
+            if (!summaryContainer) {
+                return;
+            }
+
+            var total = stats.total;
+            var documentedPercent = toPercent(stats.documented, total);
+            var partialPercent = toPercent(stats.partial, total);
+            var undocumentedPercent = toPercent(stats.undocumented, total);
+            var circumference = 2 * Math.PI * 50;
+            var offset = 0;
+
+            var documentedSegment = buildDonutSegment('Documented', '#4dc71f', stats.documented, total, offset, circumference);
+            offset += total ? (stats.documented / total) * circumference : 0;
+
+            var partialSegment = buildDonutSegment('Partial', '#dab226', stats.partial, total, offset, circumference);
+            offset += total ? (stats.partial / total) * circumference : 0;
+
+            var undocumentedSegment = buildDonutSegment('Undocumented', '#d8624c', stats.undocumented, total, offset, circumference);
+
+            summaryContainer.innerHTML =
+                '<svg viewBox="0 0 120 120" class="coverage-donut" role="img" aria-label="Documentation coverage: ' + stats.score + '%">' +
+                    '<title>Documentation coverage: ' + stats.score + '%</title>' +
+                    '<desc>' + stats.documented + ' documented, ' + stats.partial + ' partial, ' + stats.undocumented + ' undocumented of ' + stats.total + ' entities</desc>' +
+                    '<circle cx="60" cy="60" r="50" fill="none" stroke="var(--bs-border-color, #dee2e6)" stroke-width="10" class="coverage-donut-ring"></circle>' +
+                    documentedSegment +
+                    partialSegment +
+                    undocumentedSegment +
+                    '<text x="60" y="60" text-anchor="middle" dominant-baseline="central" class="coverage-donut-pct">' + stats.score + '%</text>' +
+                '</svg>' +
+                '<div class="coverage-stats">' +
+                    '<div>' +
+                        '<div class="coverage-stat-value">' + stats.total + '</div>' +
+                        '<div class="coverage-stat-label">Total</div>' +
+                        '<div class="coverage-stat-sub">' + stats.total + ' entities</div>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="coverage-stat-value coverage-stat-value--documented">' + stats.documented + '</div>' +
+                        '<div class="coverage-stat-label">Documented</div>' +
+                        '<div class="coverage-stat-sub">' + documentedPercent + '%</div>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="coverage-stat-value coverage-stat-value--partial">' + stats.partial + '</div>' +
+                        '<div class="coverage-stat-label">Partial</div>' +
+                        '<div class="coverage-stat-sub">' + partialPercent + '%</div>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="coverage-stat-value coverage-stat-value--undocumented">' + stats.undocumented + '</div>' +
+                        '<div class="coverage-stat-label">Undocumented</div>' +
+                        '<div class="coverage-stat-sub">' + undocumentedPercent + '%</div>' +
+                    '</div>' +
+                '</div>';
+        }
+
+        function applyFilter() {
+            if (!filterInput) {
+                return;
+            }
+
+            var query = filterInput.value.toLowerCase().trim();
+            rows.forEach(function (row) {
+                var text = (row.textContent || '').toLowerCase();
+                row.style.display = query.length === 0 || text.indexOf(query) !== -1 ? '' : 'none';
+            });
+
+            if (filterClearButton) {
+                filterClearButton.classList.toggle('is-visible', query.length > 0);
+            }
+        }
+
+        if (filterInput) {
+            filterInput.addEventListener('input', applyFilter);
+            filterInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    filterInput.value = '';
+                    applyFilter();
+                }
+            });
+        }
+
+        if (filterClearButton) {
+            filterClearButton.addEventListener('click', function () {
+                if (filterInput) {
+                    filterInput.value = '';
+                    applyFilter();
+                    filterInput.focus();
+                }
+            });
+        }
+
+        renderSummary(getCoverageStats());
+        applyFilter();
+    })();
 </script>
+
 
                    </div><div class="search-results">
     <div class="has-results">
@@ -819,6 +1135,24 @@
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -834,14 +1168,12 @@
        <script src="./js/libs/lit-html.js"></script>
 
        <script src="./js/menu-wc.js" defer></script>
-       <script nomodule src="./js/menu-wc_es5.js" defer></script>
 
        <script src="./js/libs/bootstrap-native.js"></script>
 
        <script src="./js/libs/es6-shim.min.js"></script>
        <script src="./js/libs/EventDispatcher.js"></script>
        <script src="./js/libs/promise.min.js"></script>
-       <script src="./js/libs/zepto.min.js"></script>
 
        <script src="./js/compodoc.js"></script>
 

@@ -61,6 +61,20 @@
                }
                toggleDarkMode(darkModeState);
           </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
 
         <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
                <div class="d-flex">
@@ -70,7 +84,14 @@
         </div>
 
         <div class="xs-menu menu" id="mobile-menu">
-                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
         </div>
 
         <div class="container-fluid main">
@@ -81,6 +102,10 @@
                <!-- START CONTENT -->
                <div class="content miscellaneous-functions">
                    <div class="content-data">
+
+
+
+
 
 
 
@@ -112,43 +137,43 @@
                 <td class="col-md-4">
                     <ul class="index-list">
                         <li>
-                            <a href="#areCollectsEqual" title="src/utils/areCollectsEqual.ts" ><b>areCollectsEqual</b>&nbsp;&nbsp;&nbsp;(src/.../areCollectsEqual.ts)</a>
+                            <a href="#areCollectsEqual" title="src/utils/areCollectsEqual.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>areCollectsEqual</b>&nbsp;&nbsp;&nbsp;(src/.../areCollectsEqual.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#areOptionsEqual" title="src/utils/areOptionsEqual.ts" ><b>areOptionsEqual</b>&nbsp;&nbsp;&nbsp;(src/.../areOptionsEqual.ts)</a>
+                            <a href="#areOptionsEqual" title="src/utils/areOptionsEqual.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>areOptionsEqual</b>&nbsp;&nbsp;&nbsp;(src/.../areOptionsEqual.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createSourceConnector" title="src/internal/createSourceConnector.ts" ><b>createSourceConnector</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceConnector.ts)</a>
+                            <a href="#createSourceConnector" title="src/internal/createSourceConnector.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createSourceConnector</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceConnector.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createSourceFactory" title="src/internal/createSourceFactory.ts" ><b>createSourceFactory</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceFactory.ts)</a>
+                            <a href="#createSourceFactory" title="src/internal/createSourceFactory.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createSourceFactory</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceFactory.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createSourceMonitor" title="src/internal/createSourceMonitor.ts" ><b>createSourceMonitor</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceMonitor.ts)</a>
+                            <a href="#createSourceMonitor" title="src/internal/createSourceMonitor.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createSourceMonitor</b>&nbsp;&nbsp;&nbsp;(src/.../createSourceMonitor.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createTargetConnector" title="src/internal/createTargetConnector.ts" ><b>createTargetConnector</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetConnector.ts)</a>
+                            <a href="#createTargetConnector" title="src/internal/createTargetConnector.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createTargetConnector</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetConnector.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createTargetFactory" title="src/internal/createTargetFactory.ts" ><b>createTargetFactory</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetFactory.ts)</a>
+                            <a href="#createTargetFactory" title="src/internal/createTargetFactory.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createTargetFactory</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetFactory.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#createTargetMonitor" title="src/internal/createTargetMonitor.ts" ><b>createTargetMonitor</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetMonitor.ts)</a>
+                            <a href="#createTargetMonitor" title="src/internal/createTargetMonitor.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>createTargetMonitor</b>&nbsp;&nbsp;&nbsp;(src/.../createTargetMonitor.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#invariant" title="src/internal/invariant.ts" ><b>invariant</b>&nbsp;&nbsp;&nbsp;(src/.../invariant.ts)</a>
+                            <a href="#invariant" title="src/internal/invariant.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>invariant</b>&nbsp;&nbsp;&nbsp;(src/.../invariant.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#provideDnd" title="src/dnd-module.ts" ><b>provideDnd</b>&nbsp;&nbsp;&nbsp;(src/.../dnd-module.ts)</a>
+                            <a href="#provideDnd" title="src/dnd-module.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>provideDnd</b>&nbsp;&nbsp;&nbsp;(src/.../dnd-module.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#registerSource" title="src/internal/register-source.ts" ><b>registerSource</b>&nbsp;&nbsp;&nbsp;(src/.../register-source.ts)</a>
+                            <a href="#registerSource" title="src/internal/register-source.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>registerSource</b>&nbsp;&nbsp;&nbsp;(src/.../register-source.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#registerTarget" title="src/internal/register-target.ts" ><b>registerTarget</b>&nbsp;&nbsp;&nbsp;(src/.../register-target.ts)</a>
+                            <a href="#registerTarget" title="src/internal/register-target.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>registerTarget</b>&nbsp;&nbsp;&nbsp;(src/.../register-target.ts)</span></a>
                         </li>
                         <li>
-                            <a href="#shallowEqual" title="src/utils/shallowEqual.ts" ><b>shallowEqual</b>&nbsp;&nbsp;&nbsp;(src/.../shallowEqual.ts)</a>
+                            <a href="#shallowEqual" title="src/utils/shallowEqual.ts" class="reference-link "><span class="reference-badge reference-badge--function" aria-hidden="true">F</span><span class="reference-link-label"><b>shallowEqual</b>&nbsp;&nbsp;&nbsp;(src/.../shallowEqual.ts)</span></a>
                         </li>
                     </ul>
                 </td>
@@ -225,7 +250,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/utils/areOptionsEqual.ts</h3>
+</section>
+    <h3>src/utils/areOptionsEqual.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -293,7 +319,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createSourceConnector.ts</h3>
+</section>
+    <h3>src/internal/createSourceConnector.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -349,7 +376,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createSourceFactory.ts</h3>
+</section>
+    <h3>src/internal/createSourceFactory.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -405,7 +433,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createSourceMonitor.ts</h3>
+</section>
+    <h3>src/internal/createSourceMonitor.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -468,7 +497,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createTargetConnector.ts</h3>
+</section>
+    <h3>src/internal/createTargetConnector.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -524,7 +554,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createTargetFactory.ts</h3>
+</section>
+    <h3>src/internal/createTargetFactory.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -580,7 +611,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/createTargetMonitor.ts</h3>
+</section>
+    <h3>src/internal/createTargetMonitor.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -643,7 +675,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/invariant.ts</h3>
+</section>
+    <h3>src/internal/invariant.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -711,7 +744,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/dnd-module.ts</h3>
+</section>
+    <h3>src/dnd-module.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -774,7 +808,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/register-source.ts</h3>
+</section>
+    <h3>src/internal/register-source.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -854,7 +889,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/internal/register-target.ts</h3>
+</section>
+    <h3>src/internal/register-target.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -934,7 +970,8 @@
             </tr>
         </tbody>
     </table>
-</section>    <h3>src/utils/shallowEqual.ts</h3>
+</section>
+    <h3>src/utils/shallowEqual.ts</h3>
     <section data-compodoc="block-methods">
     <h3></h3>    <table class="table table-sm table-bordered">
         <tbody>
@@ -1005,6 +1042,7 @@
 </section>
 
 
+
                    </div><div class="search-results">
     <div class="has-results">
         <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
@@ -1037,6 +1075,24 @@
 
        <script>
                $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
                checkToggle(darkModeState);
                if ($darkModeToggleSwitchers.length > 0) {
                     for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
@@ -1052,14 +1108,12 @@
        <script src="../js/libs/lit-html.js"></script>
 
        <script src="../js/menu-wc.js" defer></script>
-       <script nomodule src="../js/menu-wc_es5.js" defer></script>
 
        <script src="../js/libs/bootstrap-native.js"></script>
 
        <script src="../js/libs/es6-shim.min.js"></script>
        <script src="../js/libs/EventDispatcher.js"></script>
        <script src="../js/libs/promise.min.js"></script>
-       <script src="../js/libs/zepto.min.js"></script>
 
        <script src="../js/compodoc.js"></script>
 
